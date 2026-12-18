@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#254d88">
+  <meta name="description" content="Plan a local delivery with Drop &amp; Go. Choose a parcel size, see your estimate, and save your request.">
+  <title>Plan a delivery | Drop &amp; Go</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main" class="skip">Skip to content</a>
+  <header>
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Drop and Go home">
+        <span class="brand-icon" aria-hidden="true">📦</span>
+        <span><strong>Drop &amp; Go</strong><small>Your local delivery helper</small></span>
+      </a>
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="navigation">☰ Menu</button>
+      <nav id="navigation" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="delivery.html" class="active" aria-current="page">Plan a delivery</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="container page" id="delivery-page" aria-labelledby="delivery-title">
+      <div class="heading">
+        <span class="tag">Let's get your parcel ready</span>
+        <h1 id="delivery-title">Plan a delivery</h1>
+        <p class="lead">Fill in the basics below. Your estimate updates as you go.</p>
+        <p class="subtle">Demo only. Please use fictional contact details and addresses. All fields are required unless marked optional.</p>
+      </div>
+      <div class="delivery-layout">
+        <form class="form-card" id="delivery-form" novalidate>
+          <fieldset>
+            <legend>1. Your details</legend>
+            <div class="form-row">
+              <div class="field"><label for="sender">Your name</label><input id="sender" name="sender" autocomplete="name" required maxlength="80" aria-describedby="sender-error"><span class="error" id="sender-error"></span></div>
+              <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="150" aria-describedby="email-error"><span class="error" id="email-error"></span></div>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>2. Where is it going?</legend>
+            <div class="field"><label for="pickup">Pickup address</label><input id="pickup" name="pickup" placeholder="12 Market Street, Springfield" required minlength="8" maxlength="200" aria-describedby="pickup-error"><span class="error" id="pickup-error"></span></div>
+            <div class="field"><label for="destination">Delivery address</label><input id="destination" name="destination" placeholder="45 Oak Road, Springfield" required minlength="8" maxlength="200" aria-describedby="destination-error"><span class="error" id="destination-error"></span></div>
+            <div class="form-row">
+              <div class="field"><label for="recipient">Recipient's name</label><input id="recipient" name="recipient" required maxlength="80" aria-describedby="recipient-error"><span class="error" id="recipient-error"></span></div>
+              <div class="field"><label for="phone">Recipient's phone</label><input id="phone" name="phone" type="tel" required maxlength="30" placeholder="e.g. 202 555 0146" aria-describedby="phone-error"><span class="error" id="phone-error"></span></div>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>3. About the delivery</legend>
+            <div class="form-row">
+              <div class="field">
+                <label for="size">Parcel size</label>
+                <select id="size" name="size" required>
+                  <option value="small">Small — up to 2 kg</option>
+                  <option value="medium">Medium — up to 5 kg</option>
+                  <option value="large">Large — up to 10 kg</option>
+                </select>
+              </div>
+              <div class="field"><label for="distance">Estimated distance (km)</label><input id="distance" name="distance" type="number" min="1" max="30" step="1" value="3" required aria-describedby="distance-error"><span class="error" id="distance-error"></span></div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="speed">Delivery speed</label>
+                <select id="speed" name="speed" required><option value="standard">Standard — next working day</option><option value="express">Same day — add $5</option></select>
+              </div>
+              <div class="field"><label for="date">Preferred pickup date</label><input id="date" name="date" type="date" required aria-describedby="date-error"><span class="error" id="date-error"></span></div>
+            </div>
+            <div class="field"><label for="notes">Delivery notes (optional)</label><textarea id="notes" name="notes" maxlength="500" placeholder="For example: Ring the doorbell at the side entrance."></textarea></div>
+          </fieldset>
+          <div class="field">
+            <label class="check" for="agree"><input id="agree" name="agree" type="checkbox" required aria-describedby="agree-error"><span>I understand this is a demo and my request is saved only on this device.</span></label>
+            <span class="error" id="agree-error"></span>
+          </div>
+          <button type="submit" class="button">Save delivery request →</button>
+          <p class="subtle" style="margin:12px 0 0">No payment. No real delivery booking.</p>
+          <div class="success" id="success" role="status" hidden></div>
+        </form>
+
+        <aside class="estimate" aria-labelledby="estimate-title">
+          <h2 id="estimate-title">Your delivery estimate</h2>
+          <p>Nothing hidden. Here's the breakdown.</p>
+          <dl>
+            <div><dt>Parcel base price</dt><dd id="base-price">$5.00</dd></div>
+            <div><dt>Distance charge</dt><dd id="distance-price">$0.00</dd></div>
+            <div><dt>Speed upgrade</dt><dd id="speed-price">$0.00</dd></div>
+          </dl>
+          <div class="total"><span>Estimated total</span><strong id="total-price" aria-live="polite">$5.00</strong></div>
+          <p class="subtle" id="estimate-note" style="margin-top:15px">First 3 km included. Then $1 per extra km.</p>
+          <hr style="border:0;border-top:1px solid #ddc784;margin:22px 0">
+          <h3>Before you send 📦</h3>
+          <ul style="padding-left:20px;margin-bottom:0"><li>Use a strong box or mailer.</li><li>Keep fragile products padded.</li><li>Double-check both addresses.</li></ul>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>📦 Drop &amp; Go</strong><p>A little help for your local deliveries.</p></div>
+      <div><p>Student capstone project · Front-end demo</p><p><a href="index.html">Home</a> &nbsp;·&nbsp; <a href="delivery.html">Plan a delivery</a></p><p>No real deliveries or payments are processed.</p></div>
+    </div>
+  </footer>
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

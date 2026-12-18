@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#254d88">
+  <meta name="description" content="Drop &amp; Go is a simple local delivery website. Get a delivery estimate, plan a pickup, and keep track of your saved requests.">
+  <title>Drop &amp; Go | Local delivery made simple</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main" class="skip">Skip to content</a>
+  <header>
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Drop and Go home">
+        <span class="brand-icon" aria-hidden="true">📦</span>
+        <span><strong>Drop &amp; Go</strong><small>Your local delivery helper</small></span>
+      </a>
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="navigation">☰ Menu</button>
+      <nav id="navigation" aria-label="Main navigation">
+        <a href="index.html" class="active" aria-current="page">Home</a>
+        <a href="delivery.html">Plan a delivery</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="container page" id="home-page" aria-labelledby="home-title">
+      <div class="hero">
+        <div>
+          <span class="tag">Small business. Small parcels. Big help.</span>
+          <h1 id="home-title">You pack it.<br>We help it get there.</h1>
+          <p class="lead">A simple way to plan local product deliveries. Choose your parcel size, add the addresses, and get a price before you book.</p>
+          <div class="actions">
+            <a href="delivery.html" class="button">Plan a delivery →</a>
+            <a href="#how-it-works" class="button secondary">How it works</a>
+          </div>
+          <p class="subtle" style="margin:18px 0 0">For shops, home sellers, and everyday senders.</p>
+        </div>
+        <div class="hero-art">
+          <svg viewBox="0 0 340 210" role="img" aria-labelledby="van-title">
+            <title id="van-title">A blue delivery van carrying a yellow parcel</title>
+            <path d="M15 179h310" stroke="#9caabd" stroke-width="3" stroke-linecap="round"/>
+            <rect x="35" y="53" width="177" height="110" rx="8" fill="#254d88"/>
+            <path d="M212 91h54l40 40v32h-94z" fill="#4974ad" stroke="#254d88" stroke-width="3"/>
+            <path d="M230 103h29l26 29h-55z" fill="#eaf1fb"/>
+            <rect x="88" y="79" width="69" height="59" rx="3" fill="#ffdc74"/>
+            <path d="M122 80v22m-14 18h26" stroke="#a17822" stroke-width="5"/>
+            <rect x="25" y="153" width="287" height="13" rx="4" fill="#213047"/>
+            <circle cx="85" cy="169" r="23" fill="#213047"/><circle cx="85" cy="169" r="11" fill="#d4dce5"/>
+            <circle cx="260" cy="169" r="23" fill="#213047"/><circle cx="260" cy="169" r="11" fill="#d4dce5"/>
+            <path d="M7 97h39M16 116h30M5 135h41" stroke="#88a4c8" stroke-width="5" stroke-linecap="round"/>
+          </svg>
+          <strong>From your door to theirs.</strong>
+          <p>No confusing steps. Just the basics.</p>
+        </div>
+      </div>
+
+      <div class="notice"><strong>A quick heads-up:</strong> This is a student project. You can calculate prices and save delivery requests on this device, but no real driver is booked.</div>
+
+      <section class="section" aria-labelledby="sizes-title">
+        <h2 id="sizes-title">A size for your stuff</h2>
+        <p class="section-intro">Simple example prices in USD. Distance and speed are added separately.</p>
+        <div class="cards">
+          <article class="card">
+            <span class="icon" aria-hidden="true">✉️</span>
+            <h3>Small parcel</h3>
+            <p>Books, accessories, or a little order from your shop. Up to 2 kg.</p>
+            <p class="price">$5 <small>base price</small></p>
+            <a class="button secondary" href="delivery.html?size=small">Choose small</a>
+          </article>
+          <article class="card featured">
+            <span class="icon" aria-hidden="true">📦</span>
+            <h3>Medium box</h3>
+            <p>Clothing, shoes, and everyday products. Up to 5 kg.</p>
+            <p class="price">$8 <small>base price</small></p>
+            <a class="button" href="delivery.html?size=medium">Choose medium</a>
+          </article>
+          <article class="card">
+            <span class="icon" aria-hidden="true">🛍️</span>
+            <h3>Large box</h3>
+            <p>A bigger order that needs a little more space. Up to 10 kg.</p>
+            <p class="price">$12 <small>base price</small></p>
+            <a class="button secondary" href="delivery.html?size=large">Choose large</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="how-it-works" aria-labelledby="how-title">
+        <h2 id="how-title">How it works</h2>
+        <div class="cards">
+          <article class="card"><span class="step-number">1</span><h3>Tell us the details</h3><p>Add pickup and delivery addresses, then choose your parcel size.</p></article>
+          <article class="card"><span class="step-number">2</span><h3>Check your estimate</h3><p>See the price change as you select distance and delivery speed.</p></article>
+          <article class="card"><span class="step-number">3</span><h3>Save your request</h3><p>Keep a reference number and look up your plan here whenever you need it.</p></article>
+        </div>
+      </section>
+
+      <section class="section lookup" id="lookup" aria-labelledby="lookup-title">
+        <h2 id="lookup-title">Find your delivery request</h2>
+        <p>Enter your reference number to see the details saved on this browser.</p>
+        <form id="lookup-form">
+          <div class="field">
+            <label for="reference">Reference number</label>
+            <input id="reference" name="reference" placeholder="e.g. DG-A1B2C3D4" required maxlength="40" spellcheck="false" autocapitalize="characters" aria-describedby="lookup-hint">
+          </div>
+          <button class="button" type="submit">Find request</button>
+        </form>
+        <p class="subtle" id="lookup-hint" style="margin:12px 0 0">This is a saved-request lookup, not live driver tracking.</p>
+        <div id="lookup-result" class="lookup-result" role="status" hidden></div>
+        <div id="saved-requests" hidden>
+          <h3 style="margin:25px 0 0">Your recent requests</h3>
+          <ul class="saved-list" id="saved-list"></ul>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="faq-title">
+        <h2 id="faq-title">A few useful answers</h2>
+        <details><summary>What products can I send?</summary><p>This demo is designed for ordinary, securely packed products up to 10 kg. Do not include dangerous goods, medicines, live animals, or temperature-sensitive items.</p></details>
+        <details><summary>How is the price calculated?</summary><p>Start with your parcel's base price. Add $1 per kilometre after the first 3 km. Same-day delivery adds $5. The supported distance is 1–30 km.</p></details>
+        <details><summary>Will someone actually collect my parcel?</summary><p>No. This capstone website is a demonstration with no delivery company or payment service connected. Saving a request does not book a driver.</p></details>
+        <details><summary>Where are my details saved?</summary><p>Only in this browser's local storage. They are not sent to a server. Use fictional information while testing. Clearing your browser data will remove your saved requests.</p></details>
+      </section>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>📦 Drop &amp; Go</strong><p>A little help for your local deliveries.</p></div>
+      <div><p>Student capstone project · Front-end demo</p><p><a href="index.html">Home</a> &nbsp;·&nbsp; <a href="delivery.html">Plan a delivery</a></p><p>No real deliveries or payments are processed.</p></div>
+    </div>
+  </footer>
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
